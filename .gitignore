@@ -1,0 +1,17 @@
+# SAM build & local deploy config
+.aws-sam/
+samconfig.toml
+
+# Secrets & local test artifacts
+.env
+.env.*
+*.csv
+groq_test.json
+review_part*.txt
+*.zip
+
+# Python & OS clutter
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

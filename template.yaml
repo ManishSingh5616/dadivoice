@@ -1,0 +1,207 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: DadiVoice Recipe Agent - turns a cooking video into a first-timer-safe step card (Winter Hacks)
+
+Parameters:
+  GroqApiKey:
+    Type: String
+    NoEcho: true
+    Description: Groq API key (gsk_...) for Whisper transcription
+  GroqModel:
+    Type: String
+    Default: whisper-large-v3
+    Description: Groq Whisper model ID
+  BedrockModelId:
+    Type: String
+    Default: ""
+    Description: Optional. A Bedrock model ID your account can use. Leave empty to run without any LLM.
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: Browser origin allowed to call the API and bucket. Use your Amplify URL after the first deploy.
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Timeout: 30
+    MemorySize: 512
+    CodeUri: backend/src/
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref RecipesTable
+        BUCKET_NAME: !Ref MediaBucket
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+
+Resources:
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-demo-data
+            Status: Enabled
+            ExpirationInDays: 30
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins: [!Ref AllowedOrigin]
+            AllowedMethods: [GET, PUT, HEAD]
+            AllowedHeaders: ['*']
+            ExposedHeaders: [ETag, Content-Length, Content-Range, Accept-Ranges]
+            MaxAge: 3000
+
+  RecipesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: recipeId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: recipeId
+          KeyType: HASH
+
+  DadiApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowHeaders: [content-type]
+        AllowMethods: [GET, POST, OPTIONS]
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  CreateRecipeFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.create_recipe
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref RecipesTable}
+        - S3CrudPolicy: {BucketName: !Ref MediaBucket}
+      Events:
+        Api:
+          Type: HttpApi
+          Properties: {ApiId: !Ref DadiApi, Method: POST, Path: /recipes}
+
+  StartRecipeFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.start_recipe
+      Environment:
+        Variables:
+          STATE_MACHINE_ARN: !Ref PipelineStateMachine
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref RecipesTable}
+        - S3CrudPolicy: {BucketName: !Ref MediaBucket}
+        - StepFunctionsExecutionPolicy: {StateMachineName: !GetAtt PipelineStateMachine.Name}
+      Events:
+        Api:
+          Type: HttpApi
+          Properties: {ApiId: !Ref DadiApi, Method: POST, Path: '/recipes/{id}/start'}
+
+  GetRecipeFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.get_recipe
+      Policies:
+        - DynamoDBReadPolicy: {TableName: !Ref RecipesTable}
+        - S3ReadPolicy: {BucketName: !Ref MediaBucket}
+      Events:
+        Api:
+          Type: HttpApi
+          Properties: {ApiId: !Ref DadiApi, Method: GET, Path: '/recipes/{id}'}
+
+  ListRecipesFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.list_recipes
+      Policies:
+        - DynamoDBReadPolicy: {TableName: !Ref RecipesTable}
+      Events:
+        Api:
+          Type: HttpApi
+          Properties: {ApiId: !Ref DadiApi, Method: GET, Path: /recipes}
+
+  SaveAnswerFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.save_answer
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref RecipesTable}
+      Events:
+        Api:
+          Type: HttpApi
+          Properties: {ApiId: !Ref DadiApi, Method: POST, Path: '/recipes/{id}/answers'}
+
+  FrameUrlFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.frame_upload_url
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref RecipesTable}
+        - S3CrudPolicy: {BucketName: !Ref MediaBucket}
+      Events:
+        Api:
+          Type: HttpApi
+          Properties: {ApiId: !Ref DadiApi, Method: POST, Path: '/recipes/{id}/flags/{flagId}/frame'}
+
+  TranscribeFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: transcribe.transcribe_handler
+      Timeout: 180
+      MemorySize: 512
+      Environment:
+        Variables:
+          GROQ_API_KEY: !Ref GroqApiKey
+          GROQ_MODEL: !Ref GroqModel
+      Policies:
+        - S3ReadPolicy: {BucketName: !Ref MediaBucket}
+        - S3WritePolicy: {BucketName: !Ref MediaBucket}
+
+  AnalyzeFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: pipeline.analyze_handler
+      Timeout: 120
+      MemorySize: 1024
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref RecipesTable}
+        - S3ReadPolicy: {BucketName: !Ref MediaBucket}
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource: '*'
+
+  PipelineStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Type: STANDARD
+      DefinitionUri: backend/statemachine/pipeline.asl.json
+      DefinitionSubstitutions:
+        TableName: !Ref RecipesTable
+        TranscribeFunctionArn: !GetAtt TranscribeFn.Arn
+        AnalyzeFunctionArn: !GetAtt AnalyzeFn.Arn
+      Policies:
+        - LambdaInvokePolicy: {FunctionName: !Ref TranscribeFn}
+        - LambdaInvokePolicy: {FunctionName: !Ref AnalyzeFn}
+        - DynamoDBWritePolicy: {TableName: !Ref RecipesTable}
+
+Outputs:
+  ApiUrl:
+    Description: Paste this into frontend/config.js (API_BASE) with no trailing slash
+    Value: !Sub 'https://${DadiApi}.execute-api.${AWS::Region}.amazonaws.com'
+  BucketName:
+    Value: !Ref MediaBucket
+  StateMachineArn:
+    Value: !Ref PipelineStateMachine

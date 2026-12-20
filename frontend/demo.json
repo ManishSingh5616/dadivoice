@@ -1,0 +1,377 @@
+{
+ "language": "hi-IN",
+ "transcript": "सबसे पहले गाजर को कद्दूकस कर लो अब कढ़ाई में घी डालो थोड़ा सा घी इतना फिर गाजर डालो और भूनो जब तक गाजर का रंग बदल न जाए लगभग दस मिनट भूनना है अरे बेटा ध्यान रखना अब दूध डालो करीब आधा लीटर धीमी आँच पर पकाओ थोड़ी देर जब तक दूध सूख न जाए चीनी डालो अंदाज़ से जितनी मीठा चाहिए फिर एक चुटकी इलायची पाउडर ऊपर से काजू बादाम डालो एक मुट्ठी दो चम्मच घी भी डाल देना",
+ "steps": [
+  {
+   "n": 1,
+   "startSec": 1.0,
+   "endSec": 4.1,
+   "text": "सबसे पहले गाजर को कद्दूकस कर लो",
+   "title": "Grate: carrots",
+   "actions": [
+    "Grate"
+   ],
+   "ingredients": [
+    "carrots"
+   ],
+   "quantities": [],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "सबसे पहले गाजर को कद्दूकस कर लो",
+   "flagIds": []
+  },
+  {
+   "n": 2,
+   "startSec": 5.75,
+   "endSec": 9.75,
+   "text": "अब कढ़ाई में घी डालो थोड़ा सा घी इतना",
+   "title": "Add: ghee",
+   "actions": [
+    "Add"
+   ],
+   "ingredients": [
+    "ghee"
+   ],
+   "quantities": [],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "अब कढ़ाई में घी डालो थोड़ा सा घी इतना",
+   "flagIds": [
+    "f1"
+   ]
+  },
+  {
+   "n": 3,
+   "startSec": 11.4,
+   "endSec": 17.2,
+   "text": "फिर गाजर डालो और भूनो जब तक गाजर का रंग बदल न जाए",
+   "title": "Add & Sauté: carrots",
+   "actions": [
+    "Add",
+    "Sauté"
+   ],
+   "ingredients": [
+    "carrots"
+   ],
+   "quantities": [],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "फिर गाजर डालो और भूनो जब तक गाजर का रंग बदल न जाए",
+   "flagIds": [
+    "f2"
+   ]
+  },
+  {
+   "n": 4,
+   "startSec": 18.85,
+   "endSec": 21.05,
+   "text": "लगभग दस मिनट भूनना है",
+   "title": "Sauté",
+   "actions": [
+    "Sauté"
+   ],
+   "ingredients": [],
+   "quantities": [],
+   "durationMin": 10,
+   "cues": [],
+   "instruction": "लगभग दस मिनट भूनना है",
+   "flagIds": []
+  },
+  {
+   "n": 5,
+   "startSec": 26.1,
+   "endSec": 28.75,
+   "text": "अब दूध डालो करीब आधा लीटर",
+   "title": "Add: milk",
+   "actions": [
+    "Add"
+   ],
+   "ingredients": [
+    "milk"
+   ],
+   "quantities": [
+    "आधा लीटर"
+   ],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "अब दूध डालो करीब आधा लीटर",
+   "flagIds": []
+  },
+  {
+   "n": 6,
+   "startSec": 30.4,
+   "endSec": 35.75,
+   "text": "धीमी आँच पर पकाओ थोड़ी देर जब तक दूध सूख न जाए",
+   "title": "Cook: milk",
+   "actions": [
+    "Cook"
+   ],
+   "ingredients": [
+    "milk"
+   ],
+   "quantities": [],
+   "durationMin": null,
+   "cues": [
+    "dries up"
+   ],
+   "instruction": "धीमी आँच पर पकाओ थोड़ी देर जब तक दूध सूख न जाए",
+   "flagIds": [
+    "f3"
+   ]
+  },
+  {
+   "n": 7,
+   "startSec": 37.4,
+   "endSec": 40.5,
+   "text": "चीनी डालो अंदाज़ से जितनी मीठा चाहिए",
+   "title": "Add: sugar",
+   "actions": [
+    "Add"
+   ],
+   "ingredients": [
+    "sugar"
+   ],
+   "quantities": [],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "चीनी डालो अंदाज़ से जितनी मीठा चाहिए",
+   "flagIds": [
+    "f4"
+   ]
+  },
+  {
+   "n": 8,
+   "startSec": 42.15,
+   "endSec": 44.35,
+   "text": "फिर एक चुटकी इलायची पाउडर",
+   "title": "Note: cardamom",
+   "actions": [],
+   "ingredients": [
+    "cardamom"
+   ],
+   "quantities": [],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "फिर एक चुटकी इलायची पाउडर",
+   "flagIds": [
+    "f5",
+    "f6"
+   ]
+  },
+  {
+   "n": 9,
+   "startSec": 46.0,
+   "endSec": 49.1,
+   "text": "ऊपर से काजू बादाम डालो एक मुट्ठी",
+   "title": "Add: cashews, almonds",
+   "actions": [
+    "Add"
+   ],
+   "ingredients": [
+    "cashews",
+    "almonds"
+   ],
+   "quantities": [],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "ऊपर से काजू बादाम डालो एक मुट्ठी",
+   "flagIds": [
+    "f7"
+   ]
+  },
+  {
+   "n": 10,
+   "startSec": 50.75,
+   "endSec": 53.4,
+   "text": "दो चम्मच घी भी डाल देना",
+   "title": "Add: ghee",
+   "actions": [
+    "Add"
+   ],
+   "ingredients": [
+    "ghee"
+   ],
+   "quantities": [
+    "दो चम्मच"
+   ],
+   "durationMin": null,
+   "cues": [],
+   "instruction": "दो चम्मच घी भी डाल देना",
+   "flagIds": [
+    "f8"
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "stepN": 2,
+   "type": "vague_quantity",
+   "phrase": "थोड़ा सा",
+   "startSec": 8.0,
+   "endSec": 8.85,
+   "frameAt": 8.43,
+   "needsFrame": true,
+   "question": "She said “थोड़ा सा” and showed it with her hand. Look at the frame: how much of ghee is that?",
+   "options": [
+    "1 tbsp",
+    "2 tbsp",
+    "1/4 cup",
+    "1/2 cup"
+   ],
+   "hint": "Approximate. Pick what matches the frame, or ask the cook.",
+   "ingredient": "ghee",
+   "id": "f1"
+  },
+  {
+   "stepN": 3,
+   "type": "visual_endpoint",
+   "phrase": "जब तक गाजर का रंग बदल न जाए",
+   "startSec": 13.65,
+   "endSec": 17.2,
+   "frameAt": 18.2,
+   "needsFrame": true,
+   "question": "She stops when it looks right (“जब तक गाजर का रंग बदल न जाए”). What should a first-timer look for?",
+   "options": [
+    "Colour changes (golden or light pink)",
+    "All the liquid has evaporated",
+    "Ghee separates at the edges",
+    "It smells nutty and fragrant",
+    "It thickens and leaves the sides of the pan"
+   ],
+   "hint": "The frame shows the moment just after she says it. Describe what you see.",
+   "ingredient": "carrots",
+   "id": "f2"
+  },
+  {
+   "stepN": 6,
+   "type": "visual_endpoint",
+   "phrase": "जब तक दूध सूख न जाए",
+   "startSec": 33.1,
+   "endSec": 35.75,
+   "frameAt": 36.75,
+   "needsFrame": true,
+   "question": "She stops when it looks right (“जब तक दूध सूख न जाए”). What should a first-timer look for?",
+   "options": [
+    "Colour changes (golden or light pink)",
+    "All the liquid has evaporated",
+    "Ghee separates at the edges",
+    "It smells nutty and fragrant",
+    "It thickens and leaves the sides of the pan"
+   ],
+   "hint": "The frame shows the moment just after she says it. Describe what you see.",
+   "ingredient": "milk",
+   "id": "f3"
+  },
+  {
+   "stepN": 7,
+   "type": "vague_quantity",
+   "phrase": "अंदाज़ से",
+   "startSec": 38.3,
+   "endSec": 39.15,
+   "frameAt": 38.72,
+   "needsFrame": true,
+   "question": "“अंदाज़ से” is not a measurement. Look at the frame: how much of sugar went in?",
+   "options": [
+    "1 tbsp",
+    "2 tbsp",
+    "1/4 cup",
+    "1/2 cup"
+   ],
+   "hint": "Approximate. Pick what matches the frame, or ask the cook.",
+   "ingredient": "sugar",
+   "id": "f4"
+  },
+  {
+   "stepN": 8,
+   "type": "vague_quantity",
+   "phrase": "एक चुटकी",
+   "startSec": 42.6,
+   "endSec": 43.45,
+   "frameAt": 43.03,
+   "needsFrame": true,
+   "question": "“एक चुटकी” is not a measurement. Look at the frame: how much of cardamom went in?",
+   "options": [
+    "1 pinch (about 1/8 tsp)",
+    "2 pinches",
+    "1/4 tsp"
+   ],
+   "hint": "Approximate. Pick what matches the frame, or ask the cook.",
+   "ingredient": "cardamom",
+   "id": "f5"
+  },
+  {
+   "stepN": 8,
+   "type": "low_confidence",
+   "phrase": "इलायची",
+   "startSec": 43.5,
+   "endSec": 43.9,
+   "frameAt": null,
+   "needsFrame": false,
+   "question": "We were not sure we heard “इलायची” correctly. Is that right? If not, type the correct word.",
+   "options": [
+    "Yes, that is right"
+   ],
+   "hint": null,
+   "ingredient": "cardamom",
+   "id": "f6"
+  },
+  {
+   "stepN": 9,
+   "type": "vague_quantity",
+   "phrase": "एक मुट्ठी",
+   "startSec": 48.25,
+   "endSec": 49.1,
+   "frameAt": 48.67,
+   "needsFrame": true,
+   "question": "“एक मुट्ठी” is not a measurement. Look at the frame: how much of almonds went in?",
+   "options": [
+    "Small handful (about 2 tbsp)",
+    "Full handful (about 1/4 cup)",
+    "Two handfuls"
+   ],
+   "hint": "Approximate. Pick what matches the frame, or ask the cook.",
+   "ingredient": "almonds",
+   "id": "f7"
+  },
+  {
+   "stepN": 10,
+   "type": "unit_ambiguous",
+   "phrase": "दो चम्मच",
+   "startSec": 50.75,
+   "endSec": 51.6,
+   "frameAt": 51.17,
+   "needsFrame": true,
+   "question": "“दो चम्मच” depends on the size. Which one did she use of ghee?",
+   "options": [
+    "Teaspoon (about 5 ml)",
+    "Tablespoon (about 15 ml)",
+    "Serving spoon, ask the cook"
+   ],
+   "hint": "Sizes are approximate. Compare with the frame, or ask the cook.",
+   "ingredient": "ghee",
+   "id": "f8"
+  }
+ ],
+ "safety": [
+  "Hot ghee or oil can splatter. Keep your face back and the pan handle turned inward.",
+  "Milk boils over fast. Stay at the stove and use a bigger pan than you think you need.",
+  "Mind your knuckles on the grater. Stop when the piece gets small."
+ ],
+ "stats": {
+  "words": 81,
+  "steps": 10,
+  "flags": 8,
+  "byType": {
+   "vague_quantity": 4,
+   "visual_endpoint": 2,
+   "low_confidence": 1,
+   "unit_ambiguous": 1
+  }
+ },
+ "recipeId": "demo",
+ "title": "Dadi's gajar halwa (sample)",
+ "status": "READY",
+ "answers": {},
+ "frames": {},
+ "demo": true
+}

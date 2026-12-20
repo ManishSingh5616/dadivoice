@@ -1,0 +1,99 @@
+{
+  "Comment": "DadiVoice: transcribe the cooking video via Groq Whisper, then find the fuzzy cues",
+  "StartAt": "MarkTranscribing",
+  "TimeoutSeconds": 1800,
+  "States": {
+    "MarkTranscribing": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${TableName}",
+        "Key": {"recipeId": {"S.$": "$.recipeId"}},
+        "UpdateExpression": "SET #s = :s",
+        "ExpressionAttributeNames": {"#s": "status"},
+        "ExpressionAttributeValues": {":s": {"S": "TRANSCRIBING"}}
+      },
+      "ResultPath": null,
+      "Next": "Transcribe"
+    },
+    "Transcribe": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${TranscribeFunctionArn}",
+        "Payload": {
+          "recipeId.$": "$.recipeId",
+          "bucket.$": "$.bucket",
+          "language.$": "$.language",
+          "mediaUri.$": "$.mediaUri",
+          "transcriptKey.$": "$.transcriptKey"
+        }
+      },
+      "ResultPath": null,
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 3,
+          "MaxAttempts": 2
+        }
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkFailed"}],
+      "Next": "MarkAnalyzing"
+    },
+    "MarkAnalyzing": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${TableName}",
+        "Key": {"recipeId": {"S.$": "$.recipeId"}},
+        "UpdateExpression": "SET #s = :s",
+        "ExpressionAttributeNames": {"#s": "status"},
+        "ExpressionAttributeValues": {":s": {"S": "ANALYZING"}}
+      },
+      "ResultPath": null,
+      "Next": "Analyze"
+    },
+    "Analyze": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${AnalyzeFunctionArn}",
+        "Payload": {
+          "recipeId.$": "$.recipeId",
+          "bucket.$": "$.bucket",
+          "language.$": "$.language",
+          "transcriptKey.$": "$.transcriptKey"
+        }
+      },
+      "ResultPath": null,
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 3,
+          "MaxAttempts": 2
+        }
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkFailed"}],
+      "Next": "Done"
+    },
+    "Done": {"Type": "Succeed"},
+    "MarkFailed": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${TableName}",
+        "Key": {"recipeId": {"S.$": "$.recipeId"}},
+        "UpdateExpression": "SET #s = :s, errorMessage = :m, errorDetail = :d",
+        "ExpressionAttributeNames": {"#s": "status"},
+        "ExpressionAttributeValues": {
+          ":s": {"S": "FAILED"},
+          ":m": {"S": "We could not process this video. Use an MP4 under 25 MB with clear audio, or check the Step Functions execution for details."},
+          ":d": {"S.$": "States.JsonToString($.error)"}
+        }
+      },
+      "ResultPath": null,
+      "Next": "Failed"
+    },
+    "Failed": {"Type": "Fail", "Error": "ProcessingFailed", "Cause": "See the execution history for details"}
+  }
+}

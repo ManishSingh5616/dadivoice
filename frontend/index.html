@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DadiVoice: turn "thoda sa" into a recipe you can cook</title>
+  <meta name="description" content="Upload a family cooking video. DadiVoice finds every vague cue, shows the exact moment from the video, and builds a first-timer-safe recipe card.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Martel:wght@600;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/">DadiVoice</a>
+    <nav>
+      <a href="#/demo">Sample recipe</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Her &ldquo;thoda sa&rdquo;, written down so you can cook it.</h1>
+          <p class="lede">Upload a video of someone cooking. DadiVoice transcribes the Hindi, finds every cue a microphone can&rsquo;t measure, grabs that moment from the video, and asks you to pin it down.</p>
+          <figure class="strip" aria-label="Example of a flagged cue">
+            <blockquote lang="hi">अब कढ़ाई में घी डालो <mark class="warn">थोड़ा सा</mark> घी</blockquote>
+            <figcaption>
+              <span class="strip-step"><i class="dot warn"></i>She said &ldquo;thoda sa&rdquo; at 0:08. Frame captured.</span>
+              <span class="strip-step"><i class="dot ok"></i>You pick: 1 tbsp. The card now says so.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <form id="upload-form" class="panel" autocomplete="off">
+          <h2>Add a cooking video</h2>
+          <label class="drop" id="drop" for="file">
+            <input id="file" type="file" accept="video/mp4,video/webm,audio/*,.mp4,.m4a,.mp3,.wav,.webm,.ogg,.flac" hidden>
+            <strong id="drop-title">Choose a video or drop it here</strong>
+            <span id="drop-sub">MP4, M4A, MP3, WAV or WebM, up to 25 MB. Under 2 minutes works best.</span>
+          </label>
+          <div class="row">
+            <label>Recipe name
+              <input id="title" type="text" maxlength="80" placeholder="Dadi&rsquo;s gajar halwa">
+            </label>
+            <label>Language spoken
+              <select id="language">
+                <option value="hi-IN">Hindi</option>
+                <option value="en-IN">English (India), also Hinglish</option>
+                <option value="auto">Not sure (Hindi or English)</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary" id="btn-start" type="submit" disabled>Find the fuzzy cues</button>
+          <p class="fine">No video handy? Open the <a href="#/demo">sample recipe</a>, which needs no upload.</p>
+        </form>
+      </div>
+
+      <section id="recent" class="recent hidden">
+        <h2>Recent recipes</h2>
+        <ul id="recent-list"></ul>
+      </section>
+    </section>
+
+    <section id="view-processing" class="hidden">
+      <h1 id="proc-title">Working on it</h1>
+      <p class="lede" id="proc-sub">You can leave this tab open. It usually takes a minute or two.</p>
+      <ol class="stages" id="stages">
+        <li data-s="upload">Uploading your video</li>
+        <li data-s="transcribe">Listening to the audio (Groq Whisper)</li>
+        <li data-s="analyze">Finding the fuzzy cues</li>
+        <li data-s="ready">Recipe ready</li>
+      </ol>
+      <div class="bar hidden" id="upload-bar"><i id="upload-fill"></i></div>
+      <p class="error hidden" id="proc-error"></p>
+      <p><a href="#/">Start over</a></p>
+    </section>
+
+    <section id="view-recipe" class="hidden"></section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer>Built for AWS Winter Hacks. Amounts in options are approximate; ask the cook when you can.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
