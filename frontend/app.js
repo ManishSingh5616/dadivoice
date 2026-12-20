@@ -3,13 +3,13 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => { s = Math.max(0, Math.round(Number(s) || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const apiBase = () => String((window.DADI_CONFIG && window.DADI_CONFIG.API_BASE) || '').trim().replace(/\/+$/, '');
+const apiBase = () => (localStorage.getItem('dadi_api') || (window.DADI_CONFIG || {}).API_BASE || '').replace(/\/$/, '');
 const TYPES = {
   vague_quantity: 'A vague amount', gesture: 'A hand gesture', unit_ambiguous: 'Which spoon or bowl?',
   vague_time: 'A vague time', visual_endpoint: 'Until it looks right', low_confidence: 'Check this word',
 };
 const EXT = { mp4: 'video/mp4', m4a: 'audio/mp4', mp3: 'audio/mpeg', wav: 'audio/wav', webm: 'video/webm', ogg: 'audio/ogg', flac: 'audio/flac' };
-const MAX_MB = 25;
+const MAX_MB = 300;
 const S = { recipe: null, demo: false, poll: null, file: null, localVideo: null, localFor: null, localFrames: {},
             draft: {}, tab: 'verify', capturing: '', capturedOnce: {}, checks: {}, timers: {} };
 
@@ -20,11 +20,11 @@ function toast(msg, ms = 4500) {
 }
 async function api(path, method = 'GET', body) {
   const base = apiBase();
-  if (!base) throw new Error('API_BASE is not set in frontend/config.js. Add your deployed ApiUrl there and redeploy the frontend.');
+  if (!base) throw new Error('Set the API address first (top right).');
   let r;
   try {
     r = await fetch(base + path, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
-  } catch (e) { throw new Error('Could not reach the API. Check API_BASE in config.js and your connection.'); }
+  } catch (e) { throw new Error('Could not reach the API. Check the address and your connection.'); }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(data.error || `Request failed (${r.status})`);
   return data;
@@ -49,14 +49,14 @@ window.addEventListener('hashchange', route);
 /* ------------------------------------------------------------ home */
 async function openHome() {
   S.recipe = null; show('home');
-  $('#setup')?.classList.add('hidden');
+  $('#setup').classList.toggle('hidden', !!apiBase());
   if (!apiBase()) return;
   try {
     const { recipes } = await api('/recipes');
     const list = (recipes || []).filter(r => r.status === 'READY');
     $('#recent').classList.toggle('hidden', !list.length);
     $('#recent-list').innerHTML = list.map(r =>
-      `<li><a href="#/recipe/${esc(r.recipeId)}"><span>${esc(r.title)}</span><span class="tag">${r.stats ? r.stats.flags + ' cues' : ''}</span></a></li>`).join('');
+      `<li><a href="#/recipe/${esc(r.recipeId)}"><span>${esc(r.title)}</span><span class="pill-tag">${r.stats ? r.stats.flags + ' cues' : ''}</span></a></li>`).join('');
   } catch (e) { /* the list is a nicety */ }
 }
 
@@ -64,7 +64,7 @@ function pickFile(file) {
   if (!file) return;
   const ext = (file.name.split('.').pop() || '').toLowerCase();
   if (!EXT[ext]) return toast('Please use MP4, M4A, MP3, WAV, WebM, OGG or FLAC. Convert .mov files to MP4 first.');
-  if (file.size > MAX_MB * 1024 * 1024) return toast(`That file is over ${MAX_MB} MB (Groq free-tier limit). Trim it or export a smaller MP4.`);
+  if (file.size > MAX_MB * 1024 * 1024) return toast(`That file is over ${MAX_MB} MB. Trim it or export a smaller MP4.`);
   S.file = file;
   $('#drop').classList.add('has');
   $('#drop-title').textContent = file.name;
@@ -99,7 +99,7 @@ function setStage(stage, error) {
 async function startUpload(e) {
   e.preventDefault();
   if (!S.file) return;
-  if (!apiBase()) return toast('API_BASE is empty in frontend/config.js. Add your ApiUrl there and redeploy.');
+  if (!apiBase()) return $('#setup').classList.remove('hidden'), toast('Paste your API address first.');
   const file = S.file, ext = file.name.split('.').pop().toLowerCase(), type = EXT[ext];
   show('processing'); setStage('upload');
   const bar = $('#upload-bar'), fill = $('#upload-fill'); bar.classList.remove('hidden'); fill.style.width = '0';
@@ -165,6 +165,7 @@ function progress() {
 function stepHtml(step, withFrames) {
   const flags = (S.recipe.flags || []).filter(f => f.stepN === step.n);
   const text = step.instruction && step.instruction !== step.text ? step.instruction : step.text;
+  // Mark the cue phrases inside the original transcript line.
   const marks = flags.map(f => ({ f, i: step.text.indexOf(f.phrase) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i);
   let out = '', pos = 0;
   for (const { f, i } of marks) {
@@ -187,7 +188,7 @@ function renderRecipe() {
     <div class="recipe-head">
       <div><h1>${esc(r.title || r.suggestedTitle || 'Your recipe')}</h1>
         <p class="lede">${S.demo ? 'This is a sample made from a made-up Hindi transcript. Upload your own video for the real thing.' : 'Check each cue below, then switch to the cooking checklist.'}</p></div>
-      <div class="progress"><div class="ring" style="--p:${p.pct}"><b>${p.pct}%</b></div><div><strong>${p.done} of ${p.total} cues verified</strong><br><span class="tag">${r.stats ? r.stats.steps : (r.steps || []).length} steps found</span></div></div>
+      <div class="progress"><div class="ring" style="--p:${p.pct}"><b>${p.pct}%</b></div><div><strong>${p.done} of ${p.total} cues verified</strong><br><span class="pill-tag">${r.stats ? r.stats.steps : (r.steps || []).length} steps found</span></div></div>
     </div>
     <div class="tabs" role="tablist">
       <button role="tab" data-act="tab" data-t="verify" aria-selected="${S.tab === 'verify'}">Verify the cues (${p.total})</button>
@@ -367,13 +368,19 @@ function copyText() {
 
 /* ------------------------------------------------------------ boot */
 function boot() {
-  localStorage.removeItem('dadi_api');
   const drop = $('#drop');
   $('#file').addEventListener('change', e => pickFile(e.target.files[0]));
   ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', e => pickFile(e.dataTransfer.files[0]));
   $('#upload-form').addEventListener('submit', startUpload);
+  $('#setup-form').addEventListener('submit', e => {
+    e.preventDefault(); localStorage.setItem('dadi_api', $('#api-input').value.trim()); toast('API address saved.'); openHome();
+  });
+  $('#btn-api').addEventListener('click', () => {
+    const v = prompt('Paste your API address (the ApiUrl output)', apiBase());
+    if (v !== null) { localStorage.setItem('dadi_api', v.trim()); route(); }
+  });
   route();
 }
 boot();

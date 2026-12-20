@@ -3,86 +3,329 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DadiVoice: turn "thoda sa" into a recipe you can cook</title>
-  <meta name="description" content="Upload a family cooking video. DadiVoice finds every vague cue, shows the exact moment from the video, and builds a first-timer-safe recipe card.">
+  <title>Dadi’s Recipes — Keep every little detail</title>
+  <meta name="description" content="Save Dadi’s Hinglish cooking videos as family recipes, catch the little measures like ‘thoda sa’ before they are forgotten, and download a clean recipe card.">
+  <meta property="og:title" content="Dadi’s Recipes — Keep every little detail">
+  <meta property="og:description" content="A family recipe keeper for Dadi’s Hinglish videos and the fuzzy amounts that make them hers.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Martel:wght@600;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#/">DadiVoice</a>
-    <nav>
-      <a href="#/demo">Sample recipe</a>
-    </nav>
-  </header>
+  <div class="recipe-app">
+    <header class="site-header">
+      <div class="header-inner page-width">
+        <a href="#/" class="brand-link" aria-label="Dadi’s Recipes home">
+          <span class="brand-flower" aria-hidden="true">✿</span>
+          <span class="brand-copy">
+            <span class="brand-name">Dadi’s Recipes</span>
+            <span class="brand-caption">our family recipe book</span>
+          </span>
+        </a>
 
-  <main>
-    <section id="view-home">
-      <div class="hero">
-        <div class="hero-copy">
-          <h1>Her &ldquo;thoda sa&rdquo;, written down so you can cook it.</h1>
-          <p class="lede">Upload a video of someone cooking. DadiVoice transcribes the Hindi, finds every cue a microphone can&rsquo;t measure, grabs that moment from the video, and asks you to pin it down.</p>
-          <figure class="strip" aria-label="Example of a flagged cue">
-            <blockquote lang="hi">अब कढ़ाई में घी डालो <mark class="warn">थोड़ा सा</mark> घी</blockquote>
-            <figcaption>
-              <span class="strip-step"><i class="dot warn"></i>She said &ldquo;thoda sa&rdquo; at 0:08. Frame captured.</span>
-              <span class="strip-step"><i class="dot ok"></i>You pick: 1 tbsp. The card now says so.</span>
-            </figcaption>
-          </figure>
+        <div class="header-right">
+          <span class="header-whisper">Made to be passed around</span>
+          <a class="header-sample-link" href="#/demo">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+            <span>Sample recipe</span>
+          </a>
         </div>
+      </div>
+    </header>
 
-        <form id="upload-form" class="panel" autocomplete="off">
-          <h2>Add a cooking video</h2>
-          <label class="drop" id="drop" for="file">
-            <input id="file" type="file" accept="video/mp4,video/webm,audio/*,.mp4,.m4a,.mp3,.wav,.webm,.ogg,.flac" hidden>
-            <strong id="drop-title">Choose a video or drop it here</strong>
-            <span id="drop-sub">MP4, M4A, MP3, WAV or WebM, up to 25 MB. Under 2 minutes works best.</span>
-          </label>
-          <div class="row">
-            <label>Recipe name
-              <input id="title" type="text" maxlength="80" placeholder="Dadi&rsquo;s gajar halwa">
-            </label>
-            <label>Language spoken
-              <select id="language">
-                <option value="hi-IN">Hindi</option>
-                <option value="en-IN">English (India), also Hinglish</option>
-                <option value="auto">Not sure (Hindi or English)</option>
-              </select>
-            </label>
+    <main>
+      <!-- ========================= HOME VIEW ========================= -->
+      <div id="view-home">
+        <section class="hero-section page-width" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE LOVE, A LITTLE LOGIC</p>
+            <h1 id="hero-title">
+              Every <span class="quoted-word">“thoda sa”</span> deserves to be <em>remembered.</em>
+            </h1>
+            <p class="hero-lead">
+              Dadi’s recipes live in her Hinglish, her hands, and all the tiny details between.
+              Save a cooking video, catch the fuzzy amounts, and download a recipe card anyone
+              can cook again.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#sample-recipe" class="btn btn-primary btn-lg hero-sample-button">
+                <span>See how it works</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              </a>
+              <span class="hero-action-note">For the recipes we’ll keep retelling.</span>
+            </div>
+
+            <aside class="memory-note" aria-label="A note from the family kitchen">
+              <span class="memory-note-label">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                A note from the kitchen
+              </span>
+              <p class="memory-note-script">“Bas andaaze se, beta.”</p>
+              <p class="memory-note-copy">
+                We’ll help you remember what that looked like, long after the video ends.
+              </p>
+              <span class="memory-note-stitch" aria-hidden="true">✳</span>
+            </aside>
           </div>
-          <button class="primary" id="btn-start" type="submit" disabled>Find the fuzzy cues</button>
-          <p class="fine">No video handy? Open the <a href="#/demo">sample recipe</a>, which needs no upload.</p>
-        </form>
+
+          <form id="upload-form" class="upload-card" autocomplete="off" aria-labelledby="upload-title">
+            <div class="upload-card-heading">
+              <div>
+                <p class="card-kicker">PRESERVE A FAMILY RECIPE</p>
+                <h2 id="upload-title">Add a cooking video</h2>
+              </div>
+              <span class="card-index" aria-hidden="true">01</span>
+            </div>
+
+            <div class="drop-zone" id="drop">
+              <input
+                id="file"
+                class="file-input-sr-only"
+                type="file"
+                accept=".mp4,.m4a,.mp3,.wav,.webm,.ogg,.flac,video/mp4,video/webm,audio/mp4,audio/mpeg,audio/wav,audio/x-wav,audio/webm,audio/ogg,audio/flac"
+                aria-label="Choose a cooking video"
+              >
+              <label class="drop-invitation" id="drop-empty" for="file">
+                <span class="upload-icon">
+                  <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                </span>
+                <span class="drop-title">Choose a video or drop it here</span>
+                <span class="drop-subtitle">A little glimpse of Dadi in the kitchen</span>
+              </label>
+
+              <div class="selected-file-wrap hidden" id="drop-selected">
+                <div class="selected-file-row">
+                  <span class="file-icon">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><rect width="8" height="6" x="2" y="12" rx="1"/><path d="m10 13.84 3.03 1.72a.5.5 0 0 0 .75-.43v-3.26a.5.5 0 0 0-.75-.43L10 13.16"/></svg>
+                  </span>
+                  <span class="selected-file-copy">
+                    <span class="selected-file-name" id="drop-title"></span>
+                    <span class="selected-file-size" id="drop-sub"></span>
+                  </span>
+                  <button
+                    type="button"
+                    class="remove-file-button"
+                    id="btn-remove-file"
+                    aria-label="Remove selected video"
+                  >
+                    <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+                <label class="choose-another-link" for="file">Choose a different file</label>
+              </div>
+            </div>
+
+            <p class="form-error hidden" id="file-error" role="alert"></p>
+            <p class="upload-guidance">
+              MP4, M4A, MP3, WAV, WebM, OGG, or FLAC · up to 25 MB. Under 2 minutes works best.
+            </p>
+
+            <div class="recipe-fields">
+              <div class="field-group">
+                <label for="title" class="field-label">Recipe name</label>
+                <input
+                  id="title"
+                  type="text"
+                  maxlength="80"
+                  class="recipe-field"
+                  placeholder="e.g. Dadi’s gajar halwa"
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field-group">
+                <label for="language" class="field-label">Language spoken</label>
+                <select id="language" class="recipe-field language-field">
+                  <option value="hi-IN">Hindi (best for Hindi speech)</option>
+                  <option value="en-IN">English (India), also Hinglish</option>
+                  <option value="auto">Hindi + English (auto-detect)</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-terracotta btn-lg find-cues-button" id="btn-start" type="submit" disabled>
+              <span>Find the fuzzy cues</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+            </button>
+
+            <p class="sample-prompt">
+              No video handy? <a href="#/demo">Open the sample recipe</a> — no upload needed.
+            </p>
+            <div class="privacy-note">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              <span>Processed privately via your AWS bucket &amp; Groq Whisper.</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Recent Recipes -->
+        <section id="recent" class="recent-section page-width hidden" aria-labelledby="recent-title">
+          <div class="recent-header">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> FROM YOUR FAMILY SHELF</p>
+              <h2 id="recent-title">Recent recipes</h2>
+            </div>
+          </div>
+          <ul id="recent-list" class="recent-grid"></ul>
+        </section>
+
+        <!-- Interactive Sample Preview -->
+        <section id="sample-recipe" class="sample-section page-width" aria-labelledby="sample-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE PREVIEW FROM DADI’S KITCHEN</p>
+              <h2 id="sample-title">Listen for the love.<br><em>Catch the “thoda sa.”</em></h2>
+            </div>
+            <p class="section-intro">
+              A tiny sample of how a spoken recipe keeps its warmth—and makes room for the
+              amounts only your family knows.
+            </p>
+          </div>
+
+          <div class="sample-grid">
+            <article class="transcript-card">
+              <div class="transcript-card-top">
+                <span class="sample-label">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  HINGLISH TRANSCRIPT
+                </span>
+                <span class="time-chip">
+                  <svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  00:08
+                </span>
+              </div>
+              <h3>Dadi’s gajar halwa</h3>
+              <p class="transcript-line" lang="hi">
+                अब कड़ाही में घी डालो
+                <mark class="cue-mark" id="sample-mark">थोड़ा सा</mark>
+                घी
+              </p>
+              <div class="transcript-caption">
+                <span class="play-dot"><span></span></span>
+                <span>She said <strong>“thoda sa”</strong> at 0:08.</span>
+                <span class="caption-divider"></span>
+                <span id="sample-status-label">Amount unclear</span>
+              </div>
+              <span class="transcript-doodle" aria-hidden="true">❧</span>
+            </article>
+
+            <article class="cue-card-preview" id="sample-cue-card">
+              <div class="cue-card-top">
+                <span class="cue-status" id="sample-cue-badge">
+                  <svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  <span id="sample-cue-badge-text">FUZZY AMOUNT</span>
+                </span>
+                <span class="cue-time">AT 00:08</span>
+              </div>
+              <h3 id="sample-cue-title">What did “thoda sa” mean?</h3>
+              <p class="cue-description" id="sample-cue-desc">
+                Only you know how much Dadi meant. Add your family’s measure; we won’t guess for you.
+              </p>
+
+              <div id="sample-cta-wrap">
+                <button type="button" class="btn btn-outline resolve-cue-button" id="sample-btn-open">
+                  <span id="sample-btn-label">Add a measure</span>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+
+              <form class="measure-form hidden" id="sample-measure-form">
+                <label for="sample-measure" class="field-label">What amount should the recipe say?</label>
+                <div class="measure-input-row">
+                  <input id="sample-measure" type="text" class="recipe-field" placeholder="e.g. 1 tbsp" maxlength="80" autocomplete="off">
+                  <button type="submit" class="btn btn-sage save-measure-button">Save</button>
+                </div>
+                <button type="button" class="cancel-edit-button" id="sample-btn-cancel">Not now</button>
+              </form>
+            </article>
+          </div>
+
+          <div class="sample-footer-row">
+            <p class="sample-disclaimer">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>
+              Want to try the full cue verifier, cooking timer, and recipe download?
+            </p>
+            <a href="#/demo" class="inline-cta-link">
+              <span>Open full sample recipe</span>
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="how-section page-width" aria-labelledby="how-title">
+          <div class="how-heading">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> KEEP THE RECIPE. KEEP THE STORY.</p>
+            <h2 id="how-title">A family recipe, one little detail at a time.</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">01</span>
+              <span class="step-icon">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              </span>
+              <h3>Bring her video</h3>
+              <p>Start with the familiar voice and the way she moves around the kitchen.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">02</span>
+              <span class="step-icon">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </span>
+              <h3>Find the fuzzy bits</h3>
+              <p>Flag phrases like “thoda sa” alongside the exact video frame so nothing gets lost.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">03</span>
+              <span class="step-icon">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              </span>
+              <h3>Save &amp; download it</h3>
+              <p>Lock in your family’s answers, then download a printable card, Markdown, or text copy.</p>
+            </article>
+          </div>
+        </section>
       </div>
 
-      <section id="recent" class="recent hidden">
-        <h2>Recent recipes</h2>
-        <ul id="recent-list"></ul>
+      <!-- ========================= PROCESSING VIEW ========================= -->
+      <section id="view-processing" class="page-width hidden">
+        <div class="processing-card">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SAVING YOUR RECIPE</p>
+          <h1 id="proc-title">Working on it</h1>
+          <p class="lede" id="proc-sub">You can leave this tab open. It usually takes under a minute.</p>
+          <ol class="stages" id="stages">
+            <li data-s="upload">Uploading your video</li>
+            <li data-s="transcribe">Listening to the audio (Groq Whisper)</li>
+            <li data-s="analyze">Finding the fuzzy cues</li>
+            <li data-s="ready">Recipe ready</li>
+          </ol>
+          <div class="bar hidden" id="upload-bar"><i id="upload-fill"></i></div>
+          <p class="form-error proc-error hidden" id="proc-error" role="alert"></p>
+          <a href="#/" class="btn btn-outline btn-sm-pad">← Back home</a>
+        </div>
       </section>
-    </section>
 
-    <section id="view-processing" class="hidden">
-      <h1 id="proc-title">Working on it</h1>
-      <p class="lede" id="proc-sub">You can leave this tab open. It usually takes a minute or two.</p>
-      <ol class="stages" id="stages">
-        <li data-s="upload">Uploading your video</li>
-        <li data-s="transcribe">Listening to the audio (Groq Whisper)</li>
-        <li data-s="analyze">Finding the fuzzy cues</li>
-        <li data-s="ready">Recipe ready</li>
-      </ol>
-      <div class="bar hidden" id="upload-bar"><i id="upload-fill"></i></div>
-      <p class="error hidden" id="proc-error"></p>
-      <p><a href="#/">Start over</a></p>
-    </section>
+      <!-- ========================= RECIPE VIEW ========================= -->
+      <section id="view-recipe" class="page-width hidden"></section>
+    </main>
 
-    <section id="view-recipe" class="hidden"></section>
-  </main>
+    <footer class="site-footer page-width">
+      <div class="footer-left">
+        <span class="footer-wordmark">Dadi’s Recipes</span>
+        <span class="footer-sub">Built for AWS Winter Hacks. Amounts in options are approximate; ask the cook when you can.</span>
+      </div>
+      <span class="footer-note">
+        A little kitchen memory, kept with love
+        <svg class="ico ico-xs heart-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </span>
+    </footer>
+  </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
-  <footer>Built for AWS Winter Hacks. Amounts in options are approximate; ask the cook when you can.</footer>
   <script src="app.js"></script>
 </body>
 </html>
