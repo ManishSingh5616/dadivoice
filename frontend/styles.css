@@ -295,6 +295,45 @@ p { margin: 0; }
   color: var(--ink);
 }
 
+button.primary,
+button.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font: 600 0.95rem/1 var(--sans);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+button.primary {
+  background: var(--terra);
+  color: #fffaf2;
+  box-shadow: 0 10px 22px -12px rgba(185, 88, 56, 0.65);
+}
+button.primary:hover:not(:disabled) {
+  background: var(--terra-hover);
+}
+button.ghost {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-sm);
+}
+button.ghost:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: #fff;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
